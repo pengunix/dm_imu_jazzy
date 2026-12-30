@@ -1,17 +1,40 @@
 dm_imu:
   ros__parameters:
+    # Serial port path (e.g. /dev/ttyACM0) or "auto" to auto-discover
     port: /dev/ttyACM0
     baudrate: 921600
     frame_id: imu_link
 
-    # 三个话题的发布开关
-    publish_imu_data: true   # 关掉就设 false
+    # Topic switches
+    publish_imu_data: true
     publish_rpy: true
     publish_pose: true
 
-    # RPY 的单位（true=度，false=弧度）
+    # RPY units (true = degrees, false = radians)
     publish_rpy_in_degree: true
 
-    # 其他
-    qos_reliable: true      # 或 true，按你需求
+    # QoS and logging
+    qos_reliable: true
     verbose: false
+
+    # Linux real-time settings (requires CAP_SYS_NICE / CAP_IPC_LOCK or rtprio/memlock ulimits;
+    # gracefully falls back to SCHED_OTHER with a warning if unprivileged)
+    rt_enable: true
+    rt_policy: SCHED_FIFO   # SCHED_FIFO, SCHED_RR, or SCHED_OTHER
+    rt_priority: 80         # 1..99 for SCHED_FIFO/SCHED_RR
+    rt_cpu_affinity: -1     # >= 0 pins the RT reader thread to a specific CPU core
+    rt_mlockall: true       # Lock process pages in RAM to prevent RT page faults
+
+    # USB auto-reconnect & automatic serial port discovery
+    auto_reconnect: true
+    wait_for_device_on_startup: true
+    verify_protocol_on_connect: true
+    probe_timeout_ms: 300
+    probe_min_frames: 2
+    disconnect_timeout_ms: 1000
+    reconnect_interval_ms: 500
+
+    # Optional USB device filters (leave empty to auto-learn from first connected IMU)
+    usb_vid: ""             # e.g. "0483"
+    usb_pid: ""             # e.g. "5740"
+    usb_serial: ""          # e.g. specific STM32 USB serial string

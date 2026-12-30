@@ -1,22 +1,25 @@
 <?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>dm_imu</name>
-  <version>0.1.0</version>
-  <description>DM IMU driver (ROS 2 Humble, Python + pyserial)</description>
+  <version>1.0.0</version>
+  <description>DM IMU USB-CDC driver (ROS 2 Jazzy, C++ with Linux RT and USB auto-reconnect)</description>
 
   <maintainer email="c1470759@outlook.com">Kielas</maintainer>
   <license>MIT</license>
 
-  <buildtool_depend>ament_python</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <exec_depend>rclpy</exec_depend>
-  <exec_depend>sensor_msgs</exec_depend>
-  <exec_depend>geometry_msgs</exec_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
 
-  <!-- 你可以选：apt 或 pip。若用 apt，就保留这行；若打算 pip 安装 pyserial，就把这行删掉改到 setup.py -->
-  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
 
   <export>
-    <build_type>ament_python</build_type>
+    <build_type>ament_cmake</build_type>
   </export>
 </package>
